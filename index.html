@@ -10,8 +10,79 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
+<link rel="canonical" href="https://telltale.majorsolutions.studio/">
+<meta name="robots" content="index, follow">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="landing.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Telltale",
+  "description": "AI report-drafting companion for solo marine surveyors. Turns boat-side findings into insurance-grade paragraphs in under ten seconds.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://telltale.majorsolutions.studio/",
+  "offers": {
+    "@type": "Offer",
+    "price": "49",
+    "priceCurrency": "USD",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "49",
+      "priceCurrency": "USD",
+      "billingIncrement": 1,
+      "unitCode": "MON"
+    }
+  },
+  "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "Solo SAMS-CMS and NAMS marine surveyors"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the AI going to hallucinate ABYC standards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Telltale only cites a specific ABYC, USCG, or NFPA section when the model has high confidence; otherwise it falls back to 'Industry standard practice — surveyor judgment.' Every output is a draft you review before delivering."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this alongside Force5 / InspectX / Word templates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Telltale generates one paragraph at a time. You paste it into whatever report tool you already use. No data migration, no contract escape."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about underwriter-specific verbiage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Roadmap. Telltale is working with two carriers to publish their preferred language as first-class output styles. Solo surveyors who sign up early get input on which carrier templates ship next."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my client data be used to train AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Generations are stored in your private history (last 200) for your recall only. Client data is not shared, sold, or used for training."
+      }
+    }
+  ]
+}
+</script>
 <script>
   !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
   posthog.init('phc_QLq1IyOJF3FIKXvF462tepbZqLj4hHUl5j3OkXE1ReT',{api_host:'https://us.i.posthog.com'});
