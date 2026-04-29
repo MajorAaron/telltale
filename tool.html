@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Telltale — Finding-to-Report Generator</title>
+<meta name="description" content="Turn rough boat-side findings into insurance-grade marine survey paragraphs in under 10 seconds. Built for solo SAMS-accredited surveyors.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_QLq1IyOJF3FIKXvF462tepbZqLj4hHUl5j3OkXE1ReT',{api_host:'https://us.i.posthog.com'});
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <img src="logo.png" alt="" class="brand-logo" onerror="this.style.display='none'">
+    <span>Telltale</span>
+  </a>
+  <nav class="topnav">
+    <a href="/">Home</a>
+    <a href="/tool.html" class="active">Tool</a>
+    <a href="/#pricing">Pricing</a>
+  </nav>
+</header>
+
+<main class="tool">
+
+  <section class="tool-intro">
+    <p class="kicker">Free demo — no signup required</p>
+    <h1>Turn boat-side findings into insurance-grade prose.</h1>
+    <p class="lede">Paste a rough finding. Get a publish-ready paragraph with severity rating,
+    ABYC reference, and recommended action — in under ten seconds. The same language
+    underwriters expect, without the Saturday spent transcribing.</p>
+  </section>
+
+  <section class="composer card">
+    <form id="findingForm" class="form-stack">
+      <label class="lbl" for="finding">Your boat-side finding</label>
+      <textarea id="finding" name="finding" rows="4" required maxlength="800"
+        placeholder="Example: crazing in gel coat at port quarter near transom, approximately 6 inches long, surface only, no visible structural damage."></textarea>
+      <p class="hint">Plain English. Field-style. Telltale handles the formatting, severity rating,
+      and ABYC reference for you.</p>
+
+      <div class="row">
+        <div class="field">
+          <label class="lbl" for="style">Report style</label>
+          <select id="style" name="style">
+            <option value="pre-purchase">Pre-Purchase Survey</option>
+            <option value="insurance">Insurance Renewal Survey</option>
+            <option value="damage">Damage / Casualty Survey</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="vessel">Vessel type (optional)</label>
+          <input id="vessel" name="vessel" type="text" maxlength="80" placeholder="e.g. 38' GRP sailboat">
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn btn-primary">
+        <span class="btn-label">Generate report paragraph</span>
+        <span class="btn-spinner" aria-hidden="true"></span>
+      </button>
+      <p class="microcopy">Free for now — no card, no signup. Save your generations to history below.</p>
+    </form>
+  </section>
+
+  <section id="resultPanel" class="result hidden" aria-live="polite">
+    <div class="result-head">
+      <div>
+        <p class="kicker">Draft — review before publishing</p>
+        <h2 id="resultStyle">Pre-Purchase Survey</h2>
+      </div>
+      <div class="severity-pill" id="severityPill" data-severity="">
+        <span class="dot"></span>
+        <span id="severityLabel">Cosmetic</span>
+      </div>
+    </div>
+
+    <article class="report-paragraph card">
+      <p id="paragraphText"></p>
+    </article>
+
+    <div class="meta-grid">
+      <div class="meta-block card">
+        <p class="meta-lbl">ABYC / Standard reference</p>
+        <p id="abycRef" class="meta-val">—</p>
+      </div>
+      <div class="meta-block card">
+        <p class="meta-lbl">Recommended action</p>
+        <p id="recommendation" class="meta-val">—</p>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-secondary" id="copyBtn" type="button">Copy paragraph</button>
+      <button class="btn btn-ghost" id="resetBtn" type="button">New finding</button>
+    </div>
+
+    <div class="save-block card">
+      <h3>Save this to your history?</h3>
+      <p class="hint">Drop your email to save and recall your last 200 generations. We'll never spam — just the daily Major Solutions Studio digest, easy unsubscribe.</p>
+      <form id="saveForm" class="row">
+        <input id="saveEmail" type="email" required placeholder="surveyor@example.com">
+        <button class="btn btn-primary" type="submit">Save to history</button>
+      </form>
+      <p id="saveStatus" class="status"></p>
+    </div>
+  </section>
+
+  <section id="historyPanel" class="history hidden">
+    <h2>Your recent generations</h2>
+    <div id="historyList" class="history-list"></div>
+  </section>
+
+  <section class="example-block">
+    <h3>Try one of these</h3>
+    <div class="examples">
+      <button class="example-chip" data-example="Hairline crack in gelcoat at port stern quarter, ~5 inches, no fiber exposure, surface only.">Gelcoat crazing</button>
+      <button class="example-chip" data-example="Galvanic corrosion observed on bonding strap connection at engine block, green oxide residue, conductivity intermittent.">Galvanic corrosion</button>
+      <button class="example-chip" data-example="Through-hull seacock on raw water intake stiff to operate, no visible leak, last serviced unknown.">Stiff seacock</button>
+      <button class="example-chip" data-example="Standing rigging upper shroud showing one broken wire strand at swage fitting, mast hardware otherwise sound.">Broken rigging strand</button>
+      <button class="example-chip" data-example="EPIRB battery expiration 2024, unit otherwise functional on self-test.">Expired EPIRB battery</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <p>Telltale is a Major Solutions Studio experiment. <a href="/">Back to landing page</a>.</p>
+  <p class="tiny">Drafts are AI-assisted. Always review before delivering to clients or underwriters.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
